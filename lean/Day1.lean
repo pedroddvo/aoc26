@@ -1,8 +1,7 @@
 import Std.Data.TreeMap
 
-
 def day1_run (cmp : Nat → Nat → Bool) : IO Nat := do
-  return (← IO.FS.readFile "Aoc26/Day1.txt")
+  return (← IO.FS.readFile "data/Day1.txt")
     |>.split '\n'
     |>.fold (fun acc s =>
       acc.alter s.toNat! (Option.some $ ·.getD 0 + 1)
@@ -12,3 +11,7 @@ def day1_run (cmp : Nat → Nat → Bool) : IO Nat := do
     |>.map Prod.fst
     |>.take 3
     |>.prod
+
+def main : IO Unit := do
+  IO.println (← day1_run (fun x y => y ≤ x))
+  IO.println (← day1_run (fun x y => x ≤ y))
