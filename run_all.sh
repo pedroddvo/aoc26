@@ -7,6 +7,10 @@ run_all () {
     done
 }
 
+if [ $1 == "apl" ] || [ $# -eq 0 ]; then
+    run_all "dyalogscript.bash" apl
+fi
 
-run_all "dyalogscript.bash" apl
-run_all "lean --run" lean
+if [ $1 == "lean" ] || [ $# -eq 0 ]; then
+    run_all "lean --run" lean
+fi
